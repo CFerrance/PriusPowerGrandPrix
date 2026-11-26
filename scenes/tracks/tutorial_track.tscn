@@ -13,14 +13,15 @@
 
 [sub_resource type="Curve2D" id="Curve2D_yhbv8"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -20, 1947, -312.75183, -1.2277163, 312.75183, 1.2277163, 2005, 1944, -1.0424595, 552.44257, 1.0424595, -552.44257, 2854, 1201, -2.593743, 355.3428, 2.593743, -355.3428, 2851, 576, 326.8116, 7.781229, -326.8116, -7.781229, 2166, -138, 238.37001, 4.84, -238.37001, -4.84, 1805, -148, 348.48, -1.21, -348.48, 1.21, 984, 165, 301.29, 2.42, -301.29, -2.42, -369, 163, 249.26001, 4.84, -249.26001, -4.84, -1258, -172, 338.80002, -8.47, -338.80002, 8.47, -1527, -179, 0, -256.72385, 0, 256.72385, -2260, 573, -9.7435875, -348.82043, 9.7435875, 348.82043, -2249, 1248, -393.64096, 0, 393.64096, 0, -1525, 1948, 0, 0, 0, 0, 155, 1948)
+"points": PackedVector2Array(0, 0, 0, 0, -20, 1947, -312.75183, -1.2277163, 312.75183, 1.2277163, 2005, 1944, -1.0424595, 552.44257, 1.0424595, -552.44257, 2854, 1201, -2.593743, 355.3428, 2.593743, -355.3428, 2851, 576, 536.88336, 3.4940505, -536.88336, -3.4940505, 2006, -141, 348.48, -1.21, -348.48, 1.21, 984, 165, 301.29, 2.42, -301.29, -2.42, -369, 163, 548.71545, 4.6009626, -548.71545, -4.6009626, -1374, -169, 0, -256.72385, 0, 256.72385, -2260, 573, -9.7435875, -348.82043, 9.7435875, 348.82043, -2249, 1248, -393.64096, 0, 393.64096, 0, -1525, 1948, 0, 0, 0, 0, 155, 1948)
 }
-point_count = 14
+point_count = 12
 
-[node name="TutorialTrack" type="Node2D" unique_id=1639855857 node_paths=PackedStringArray("start_gate", "gates")]
+[node name="TutorialTrack" type="Node2D" unique_id=1639855857 node_paths=PackedStringArray("start_gate", "gates", "pan_handler")]
 script = ExtResource("1_mqcts")
 start_gate = NodePath("Gates/StartGate")
 gates = [NodePath("Gates/gate")]
+pan_handler = NodePath("PanHandler")
 
 [node name="Tracks" type="Node2D" parent="." unique_id=1458775396]
 
@@ -118,7 +119,8 @@ rotation = 1.5707964
 position = Vector2(2106, 1956)
 rotation = 1.5707964
 
-[node name="PanHandler" parent="." unique_id=2089272648 instance=ExtResource("10_jotpv")]
+[node name="PanHandler" parent="." unique_id=2089272648 node_paths=PackedStringArray("pan_paths") instance=ExtResource("10_jotpv")]
+pan_paths = [NodePath("Path2D/PathFollow2D")]
 
 [node name="Path2D" type="Path2D" parent="PanHandler" unique_id=1417680131]
 curve = SubResource("Curve2D_yhbv8")

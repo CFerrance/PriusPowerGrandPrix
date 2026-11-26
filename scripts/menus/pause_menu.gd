@@ -25,16 +25,15 @@ func toggle_pause() -> void:
 	if get_tree().paused == false:
 		get_tree().paused = true
 		
+		if Input.get_connected_joypads():
+			restart_button.grab_focus.call_deferred()
+		
 		if game_context.is_restartable():
 			restart_button.show()
 		else:
 			restart_button.hide()
 		
-		if Input.get_connected_joypads():
-			restart_button.grab_focus.call_deferred()
-		
 		show()
-	
 	else:
 		get_tree().paused = false
 		hide()
@@ -55,7 +54,7 @@ func _options_button_pressed() -> void:
 
 
 func _restart_button_pressed() -> void: 
-	get_tree().paused = false
+	toggle_pause()
 	game_context.request_restart()
 
 

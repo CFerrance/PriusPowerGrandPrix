@@ -21,12 +21,12 @@ func mount_main_menu_context() -> void:
 	
 	var main_menu_packed: PackedScene = load("res://scenes/menus/main_menu.tscn")
 	var main_menu: MainMenu = main_menu_packed.instantiate()
+	current_context = main_menu
+	add_child(current_context)
+	
 	main_menu.bind_dependencies(self)
 	main_menu.selections_completed.connect(mount_race_context)
 	main_menu.tutorial_selected.connect(mount_tutorial_context)
-	
-	current_context = main_menu
-	add_child(current_context)
 	
 	fader.fade_in(0.5)
 
@@ -34,13 +34,13 @@ func mount_main_menu_context() -> void:
 func mount_tutorial_context() -> void:
 	await free_current_context()
 	
-	var tutorial_packed: PackedScene = load("res://scenes/contexts/tutorial_context.tscn")
-	var tutorial: TutorialContext = tutorial_packed.instantiate()
-	tutorial.bind_dependencies(self)
-	tutorial.setup()
-	
+	var tutorial: TutorialContext = TutorialContext.new()
+	tutorial.name = "TutorialContext"
 	current_context = tutorial
 	add_child(current_context)
+	
+	tutorial.bind_dependencies(self)
+	tutorial.setup()
 	
 	fader.fade_in(0.5)
 
@@ -50,8 +50,8 @@ func mount_race_context(race_type: RaceContext.RaceType, race_option: RaceOption
 	
 	await free_current_context()
 	
-	var race_context_packed: PackedScene = load("res://scenes/contexts/race_context.tscn")
-	var race_context: RaceContext = race_context_packed.instantiate()
+	var race_context: RaceContext = RaceContext.new()
+	race_context.name = "RaceContext"
 	current_context = race_context
 	add_child(race_context)
 	

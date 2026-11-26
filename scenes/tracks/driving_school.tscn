@@ -20,8 +20,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sp11e"]
 size = Vector2(20, 300)
 
-[node name="DrivingSchool" type="Node2D" unique_id=1672540922]
+[node name="DrivingSchool" type="Node2D" unique_id=1672540922 node_paths=PackedStringArray("player_spawn")]
 script = ExtResource("1_8txqs")
+player_spawn = NodePath("PlayerSpawn")
+
+[node name="PlayerSpawn" type="Node2D" parent="." unique_id=2057559752]
+rotation = 1.5707964
 
 [node name="Tracks" type="Node2D" parent="." unique_id=1963804301]
 

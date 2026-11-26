@@ -4,8 +4,8 @@ class_name TutorialUI extends Node
 @export var speedometer: HudSpeedometer
 
 
-func setup(player: PlayerCar) -> void:
-	speedometer.bind_dependencies(player.get_car_controller() as PlayerCarController)
+func setup(player_controller: PlayerCarController) -> void:
+	speedometer.bind_dependencies(player_controller)
 
 
 func _process(_delta: float) -> void:

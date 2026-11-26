@@ -19,11 +19,17 @@ var lap_count: int
 
 
 func _ready() -> void:
+	if track_processor == null:
+		push_warning("NO TRACK PROCESSOR")
+		return
 	track_processor.build_waypoints(waypoints)
 	await track_processor.build_completed
 
 
 func get_first_waypoint() -> Waypoint:
+	if track_processor == null:
+		push_warning("NO TRACK PROCESSOR")
+		return
 	return track_processor.get_first_waypoint()
 
 
@@ -77,7 +83,7 @@ func set_mirror_mode(mirror: bool) -> void:
 		gates.reverse()
 
 
-func assign_starts(cars: Array[Car]) -> void:
+func assign_starts(cars: Array[CarController]) -> void:
 	start_gate.assign_starts(cars)
 
 

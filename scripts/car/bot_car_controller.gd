@@ -1,4 +1,4 @@
-class_name BotCar extends CarController
+class_name BotCarController extends CarController
 
 enum DrivingState {
 	IDLE,

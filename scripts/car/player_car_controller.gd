@@ -10,7 +10,6 @@ enum Gear {
 }
 
 var current_gear: Gear
-var driving_enabled: bool = true
 
 
 func _physics_process(_delta: float) -> void:
@@ -21,7 +20,6 @@ func _physics_process(_delta: float) -> void:
 		_apply_friction()
 
 
-#region Driving Controls
 func _handle_shifting() -> void:
 	if Input.is_action_just_pressed("Upshift"):
 		if current_gear != Gear.HIGH:
@@ -68,13 +66,3 @@ func _apply_friction() -> void:
 	var friction_force: Vector2 = linear_velocity * -1 * car_data.base_friction
 	var drag_force: Vector2 = linear_velocity * linear_velocity.length() * -1 * car_data.drag
 	apply_central_force(friction_force + drag_force)
-
-#endregion
-
-
-func toggle_driving_enabled(toggle: bool) -> void:
-	driving_enabled = toggle
-
-
-func get_speed() -> float:
-	return linear_velocity.length()

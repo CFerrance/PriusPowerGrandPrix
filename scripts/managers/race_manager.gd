@@ -10,10 +10,9 @@ const SKIP_FLYBY: bool = false
 var track_manager: TrackManager
 var racing_enabled: bool
 var race_time_elapsed: float
-var cars: Array[Car] = []
-var bots: Array[BotCar] = []
-var player_car: PlayerCar
-var standings_tracker: StandingsTracker 
+var cars: Array[CarController] = []
+var bots: Array[BotCarController] = []
+var player_car: PlayerCarController
 var pause_menu: PauseMenu
 
 #dependencies
@@ -32,18 +31,6 @@ func set_race_essentials(track: TrackData, laps: int, mirror: bool) -> void:
 	track_manager.set_mirror_mode(mirror)
 	
 	_load_cars()
-	standings_tracker = StandingsTracker.new(cars)
-	
-	var hud_packed: PackedScene = load("res://scenes/hud/hud.tscn")
-	#hud = hud_packed.instantiate()
-	#add_child(hud)
-	#hud.bind_dependencies(self, player_car, track_manager)
-	#hud.set_level_name(track.name)
-	
-	var pause_menu_packed: PackedScene = load("res://scenes/menus/pause_menu.tscn")
-	pause_menu = pause_menu_packed.instantiate()
-	add_child(pause_menu)
-	pause_menu.bind_dependencies(race_context)
 
 
 func _process(delta: float) -> void:
@@ -52,11 +39,14 @@ func _process(delta: float) -> void:
 
 
 func handle_race(race_type: RaceContext.RaceType) -> void:
+	
 	#flyby
 	if not SKIP_FLYBY:
 		#hud.toggle_level_name(true)
 		await track_manager.flyby()
 		#hud.toggle_level_name(false)
+	
+	return
 	
 	#start sequence
 	#hud.toggle_hud(true)
@@ -66,8 +56,8 @@ func handle_race(race_type: RaceContext.RaceType) -> void:
 	racing_enabled = true
 	race_time_elapsed = 0.0
 	#player_car.set_input_state(PlayerCarController.InputState.DRIVING)
-	for bot: BotCar in bots:
-		bot.set_driving_state(BotCar.DrivingState.DRIVING)
+	for bot: BotCarController in bots:
+		bot.set_driving_state(BotCarController.DrivingState.DRIVING)
 		bot.set_next_waypoint(track_manager.get_first_waypoint())
 	
 	#podium + standings + next race
@@ -99,24 +89,25 @@ func _load_cars() -> void:
 	
 	var bot_car_packed: PackedScene = load("res://scenes/cars/bot_car.tscn")
 	for id: String in race_context.get_start_order():
-		var car: Car
+		var car: CarController
 		if id == player_team:
 			var player_car_packed: PackedScene = load("res://scenes/cars/player_car.tscn")
 			car = player_car_packed.instantiate()
-			#player_car = car
+			player_car = car
 		else:
 			car = bot_car_packed.instantiate()
 			bots.append(car)
 		add_child(car)
-		car.bind_dependencies(self, track_manager)
-		car.configure_car(id, car_dict[id], palette_dict[id])
+		car.configure_car(car_dict[id], palette_dict[id])
 		cars.append(car)
 	
 	#attach player cam
-	var player_cam_packed: PackedScene = load("res://scenes/misc/player_camera.tscn")
-	var player_cam: Camera2D = player_cam_packed.instantiate()
-	add_child(player_cam)
-	player_car.attach_camera(player_cam)
+	var player_camera_packed: PackedScene = load("res://scenes/misc/player_camera.tscn")
+	var player_camera: Camera2D = player_camera_packed.instantiate()
+	player_camera.enabled = false
+	add_child(player_camera)
+	player_car.mount_camera(player_camera)
+	
 	#position cars
 	track_manager.assign_starts(cars)
 
