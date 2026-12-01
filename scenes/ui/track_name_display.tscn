@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bwejindk0ua4s"]
+
+[ext_resource type="Script" uid="uid://cdno1k0mcgu3h" path="res://scripts/ui/track_name_display.gd" id="1_xay0e"]
+[ext_resource type="Theme" uid="uid://dme8vyv2gjtot" path="res://assets/ui/themes/main_menu_theme.tres" id="2_gkean"]
+
+[node name="TrackNameDisplay" type="Control" unique_id=1867557037 node_paths=PackedStringArray("track_name_text", "race_type_text")]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -108.0
+offset_right = 200.0
+offset_bottom = -48.0
+grow_vertical = 0
+script = ExtResource("1_xay0e")
+track_name_text = NodePath("ColorRect/NameLabel")
+race_type_text = NodePath("ColorRect/RaceTypeLabel")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1206976967]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.29803923, 0.65882355, 0.72156864, 1)
+
+[node name="NameLabel" type="Label" parent="ColorRect" unique_id=411698112]
+layout_mode = 0
+offset_left = 10.0
+offset_right = 152.0
+offset_bottom = 37.0
+theme = ExtResource("2_gkean")
+text = "TRACK NAME"
+
+[node name="RaceTypeLabel" type="Label" parent="ColorRect" unique_id=2055608621]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -37.0
+offset_right = 152.0
+grow_vertical = 0
+theme = ExtResource("2_gkean")
+theme_override_font_sizes/font_size = 20
+text = "Race Type"
+vertical_alignment = 2

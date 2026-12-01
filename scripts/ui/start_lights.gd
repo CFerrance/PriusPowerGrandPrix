@@ -7,10 +7,8 @@ class_name StartLights extends Control
 
 
 func handle_start_lights() -> void:
-	show()
-	
 	for i: int in range(0, len(lights)):
-		await  get_tree().create_timer(light_interval, false).timeout
+		await get_tree().create_timer(light_interval, false).timeout
 		lights[i].show()
 	
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -18,5 +16,3 @@ func handle_start_lights() -> void:
 	
 	for l: Control in lights:
 		l.hide()
-	
-	hide()

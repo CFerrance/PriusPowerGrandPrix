@@ -81,7 +81,7 @@ func _mount_next_race() -> void:
 	add_child(current_race_manager)
 	
 	current_race_manager.bind_dependencies(self)
-	current_race_manager.set_race_essentials(race_queue[0], num_laps, mirror_mode)
+	current_race_manager.setup(race_queue[0], selected_race_type, num_laps, mirror_mode)
 	
 	current_race_manager.race_completed.connect(race_finished)
 	
@@ -90,7 +90,7 @@ func _mount_next_race() -> void:
 	add_child(pause_menu)
 	pause_menu.bind_dependencies(self)
 	
-	current_race_manager.handle_race(selected_race_type)
+	current_race_manager.handle_race()
 
 
 func race_finished() -> void:

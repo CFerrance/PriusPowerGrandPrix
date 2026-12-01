@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b25qqt582aua"]
+
+[ext_resource type="Script" uid="uid://llouylq8hm21" path="res://scripts/ui/race_hud.gd" id="1_faxqr"]
+[ext_resource type="PackedScene" uid="uid://c2fvi1hheb1hx" path="res://scenes/ui/speedometer.tscn" id="2_7ldw1"]
+[ext_resource type="PackedScene" uid="uid://wq1s6sf450a7" path="res://scenes/ui/lap_display.tscn" id="3_gekfi"]
+
+[node name="RaceHud" type="Control" unique_id=2142019207 node_paths=PackedStringArray("speedometer", "lap_display")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_faxqr")
+speedometer = NodePath("Speedometer")
+lap_display = NodePath("LapDisplay")
+
+[node name="Speedometer" parent="." unique_id=2074586729 instance=ExtResource("2_7ldw1")]
+layout_mode = 1
+
+[node name="LapDisplay" parent="." unique_id=389014949 instance=ExtResource("3_gekfi")]
+layout_mode = 1

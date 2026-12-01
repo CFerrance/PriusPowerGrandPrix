@@ -26,6 +26,14 @@ func _ready() -> void:
 	await track_processor.build_completed
 
 
+func setup(laps: int, mirror: bool) -> void:
+	lap_count = laps
+	
+	if mirror:
+		start_gate.rotation_degrees += 180
+		gates.reverse()
+
+
 func get_first_waypoint() -> Waypoint:
 	if track_processor == null:
 		push_warning("NO TRACK PROCESSOR")
@@ -35,10 +43,6 @@ func get_first_waypoint() -> Waypoint:
 
 func get_lap_count() -> int:
 	return lap_count
-
-
-func set_lap_count(laps: int) -> void:
-	lap_count = laps
 
 
 func get_start_gate() -> StartGate:
@@ -75,12 +79,6 @@ func get_pit_exit() -> PathFollow2D:
 	pit_exit.add_child(new_follow)
 	new_follow.loop = false
 	return new_follow
-
-
-func set_mirror_mode(mirror: bool) -> void:
-	if mirror:
-		start_gate.rotation_degrees += 180
-		gates.reverse()
 
 
 func assign_starts(cars: Array[CarController]) -> void:

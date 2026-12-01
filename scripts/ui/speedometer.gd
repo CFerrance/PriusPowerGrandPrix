@@ -1,4 +1,4 @@
-class_name HudSpeedometer extends Node
+class_name Speedometer extends Node
 
 @export var speed_text: Label
 @export var gear_text: Label
@@ -15,7 +15,7 @@ func bind_dependencies(player_controller: PlayerCarController) -> void:
 	_set_gear(0)
 
 
-func set_speed_text() -> void:
+func _process(_delta: float) -> void:
 	var speed: int = Utils.get_cosmetic_speed(player_car_controller.get_speed())
 	speed_text.text = str(roundi(speed))
 

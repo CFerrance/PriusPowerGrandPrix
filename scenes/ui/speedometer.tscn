@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c2fvi1hheb1hx"]
 
 [ext_resource type="Texture2D" uid="uid://n7dsrm7ftq1g" path="res://assets/hud/dashboard.png" id="1_p2ukw"]
-[ext_resource type="Script" uid="uid://d31arn744b7bh" path="res://scripts/ui/hud_speedometer.gd" id="2_1bhqa"]
+[ext_resource type="Script" uid="uid://d31arn744b7bh" path="res://scripts/ui/speedometer.gd" id="2_1bhqa"]
 [ext_resource type="Theme" uid="uid://bbg3p1op4fcix" path="res://assets/ui/themes/level_ui_theme.tres" id="3_gmyee"]
 
 [node name="Speedometer" type="TextureRect" unique_id=2074586729 node_paths=PackedStringArray("speed_text", "gear_text")]
