@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://ba6xmd0sulldd" path="res://scenes/track_parts/start_gate.tscn" id="12_qed5j"]
 [ext_resource type="PackedScene" uid="uid://bppw7qv8bmrgm" path="res://scenes/track_parts/gate.tscn" id="13_lduh3"]
 [ext_resource type="Texture2D" uid="uid://bhlperx10t2dn" path="res://assets/tracks/misc/pit_ninety.png" id="14_bx46s"]
+[ext_resource type="Script" uid="uid://byu35ueqh3kv8" path="res://scripts/standings_manager.gd" id="14_cb4hb"]
 [ext_resource type="PackedScene" uid="uid://bi6yysp80nfou" path="res://scenes/track_parts/pan_handler.tscn" id="14_d0cph"]
 [ext_resource type="Texture2D" uid="uid://cxmrwsw50tebx" path="res://assets/barriers/tire_hairpin_single.png" id="15_hmbik"]
 [ext_resource type="Texture2D" uid="uid://dsm8bo7wd8ehp" path="res://assets/tracks/track_b/b_7_8.png" id="17_twka6"]
@@ -24,10 +25,9 @@ _data = {
 }
 point_count = 3
 
-[node name="TrackB" type="Node2D" unique_id=323551593 node_paths=PackedStringArray("start_gate", "gates", "pan_handler")]
+[node name="TrackB" type="Node2D" unique_id=323551593 node_paths=PackedStringArray("standings_manager", "pan_handler")]
 script = ExtResource("1_twka6")
-start_gate = NodePath("Gates/StartGate")
-gates = [NodePath("Gates/gate")]
+standings_manager = NodePath("StandingsManager")
 pan_handler = NodePath("PanHandler")
 
 [node name="Tracks" type="Node2D" parent="." unique_id=626002899]
@@ -147,12 +147,15 @@ position = Vector2(0, 300)
 rotation = -3.1415925
 texture = ExtResource("14_bx46s")
 
-[node name="Gates" type="Node2D" parent="." unique_id=946155184]
+[node name="StandingsManager" type="Node2D" parent="." unique_id=946155184 node_paths=PackedStringArray("start_gate", "gates")]
+script = ExtResource("14_cb4hb")
+start_gate = NodePath("StartGate")
+gates = [NodePath("gate")]
 
-[node name="StartGate" parent="Gates" unique_id=661936391 instance=ExtResource("12_qed5j")]
+[node name="StartGate" parent="StandingsManager" unique_id=661936391 instance=ExtResource("12_qed5j")]
 position = Vector2(0, -1050)
 
-[node name="gate" parent="Gates" unique_id=2087212437 instance=ExtResource("13_lduh3")]
+[node name="gate" parent="StandingsManager" unique_id=2087212437 instance=ExtResource("13_lduh3")]
 position = Vector2(15, -1746)
 
 [node name="PanHandler" parent="." unique_id=2089272648 node_paths=PackedStringArray("pan_paths") instance=ExtResource("14_d0cph")]

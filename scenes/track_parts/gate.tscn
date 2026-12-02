@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://bppw7qv8bmrgm"]
 
+[ext_resource type="Script" uid="uid://bbqtg7xl8aof5" path="res://scripts/track_parts/gate.gd" id="1_k6kgp"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jh01r"]
 size = Vector2(35.3, 20)
 
-[node name="gate" type="Area2D" unique_id=661936391 groups=["gate"]]
+[node name="gate" type="Area2D" unique_id=661936391]
 collision_layer = 4
+script = ExtResource("1_k6kgp")
 
 [node name="collider" type="CollisionShape2D" parent="." unique_id=593078535]
 scale = Vector2(12, 1)

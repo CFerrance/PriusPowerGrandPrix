@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://ccldqlgsekvp7" path="res://assets/tracks/misc/pit_straight.png" id="13_th62r"]
 [ext_resource type="Texture2D" uid="uid://bhlperx10t2dn" path="res://assets/tracks/misc/pit_ninety.png" id="14_5a6cp"]
 [ext_resource type="Texture2D" uid="uid://bsobgwbaxe2uq" path="res://assets/tracks/misc/pit_marker.png" id="15_55aid"]
+[ext_resource type="Script" uid="uid://byu35ueqh3kv8" path="res://scripts/standings_manager.gd" id="16_nbdw3"]
 [ext_resource type="Script" uid="uid://c5i0hqod4mh1r" path="res://scripts/track_parts/pit_gate.gd" id="16_p1bbs"]
 [ext_resource type="PackedScene" uid="uid://ba6xmd0sulldd" path="res://scenes/track_parts/start_gate.tscn" id="17_r6xbq"]
 [ext_resource type="PackedScene" uid="uid://bppw7qv8bmrgm" path="res://scenes/track_parts/gate.tscn" id="18_xpbsc"]
@@ -84,15 +85,11 @@ point_count = 38
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_succr"]
 size = Vector2(1400, 140)
 
-[node name="TrackA" type="Node2D" unique_id=101209382 node_paths=PackedStringArray("track_processor", "waypoints", "start_gate", "gates", "pit_entrance", "pit_path", "pit_exit", "pan_handler")]
+[node name="TrackA" type="Node2D" unique_id=101209382 node_paths=PackedStringArray("track_processor", "waypoints", "standings_manager", "pan_handler")]
 script = ExtResource("1_r5ev8")
 track_processor = NodePath("TrackPath/TrackProcessor")
 waypoints = NodePath("TrackPath/Waypoints")
-start_gate = NodePath("Gates/StartGate")
-gates = [NodePath("Gates/gate"), NodePath("Gates/gate2"), NodePath("Gates/gate3"), NodePath("Gates/gate4"), NodePath("Gates/gate5"), NodePath("Gates/gate6"), NodePath("Gates/gate7"), NodePath("Gates/gate8"), NodePath("Gates/gate9"), NodePath("Gates/gate10"), NodePath("Gates/gate11"), NodePath("Gates/gate12"), NodePath("Gates/gate13"), NodePath("Gates/gate14"), NodePath("Gates/gate15"), NodePath("Gates/gate16"), NodePath("Gates/gate17"), NodePath("Gates/gate18"), NodePath("Gates/gate19"), NodePath("Gates/gate20"), NodePath("Gates/gate21"), NodePath("Gates/gate22"), NodePath("Gates/gate23"), NodePath("Gates/gate24"), NodePath("Gates/gate25"), NodePath("Gates/gate26"), NodePath("Gates/gate27"), NodePath("Gates/gate28"), NodePath("Gates/gate29")]
-pit_entrance = NodePath("Tracks/Pits/EntranceMarker/PitEntrance")
-pit_path = NodePath("Tracks/Pits/PitPath")
-pit_exit = NodePath("Tracks/Pits/PitExit")
+standings_manager = NodePath("StandingsManager")
 pan_handler = NodePath("PanHandler")
 
 [node name="Tracks" type="Node2D" parent="." unique_id=514499246]
@@ -252,130 +249,133 @@ curve = SubResource("Curve2D_wlwk1")
 [node name="PitExit" type="Path2D" parent="Tracks/Pits" unique_id=1588558163]
 curve = SubResource("Curve2D_00u7r")
 
-[node name="Gates" type="Node2D" parent="." unique_id=1921205495]
+[node name="StandingsManager" type="Node2D" parent="." unique_id=1921205495 node_paths=PackedStringArray("start_gate", "gates")]
+script = ExtResource("16_nbdw3")
+start_gate = NodePath("StartGate")
+gates = [NodePath("gate"), NodePath("gate2"), NodePath("gate3"), NodePath("gate4"), NodePath("gate5"), NodePath("gate6"), NodePath("gate7"), NodePath("gate8"), NodePath("gate9"), NodePath("gate10"), NodePath("gate11"), NodePath("gate12"), NodePath("gate13"), NodePath("gate14"), NodePath("gate15"), NodePath("gate16"), NodePath("gate17"), NodePath("gate18"), NodePath("gate19"), NodePath("gate20"), NodePath("gate21"), NodePath("gate22"), NodePath("gate23"), NodePath("gate24"), NodePath("gate25"), NodePath("gate26"), NodePath("gate27"), NodePath("gate28"), NodePath("gate29")]
 
-[node name="StartGate" parent="Gates" unique_id=661936391 instance=ExtResource("17_r6xbq")]
+[node name="StartGate" parent="StandingsManager" unique_id=661936391 instance=ExtResource("17_r6xbq")]
 position = Vector2(-2450, -1800)
 rotation = 1.5707964
 
-[node name="gate" parent="Gates" unique_id=50231107 instance=ExtResource("18_xpbsc")]
+[node name="gate" parent="StandingsManager" unique_id=50231107 instance=ExtResource("18_xpbsc")]
 position = Vector2(-1925, -1800)
 rotation = 1.5707964
 
-[node name="gate2" parent="Gates" unique_id=2092726943 instance=ExtResource("18_xpbsc")]
+[node name="gate2" parent="StandingsManager" unique_id=2092726943 instance=ExtResource("18_xpbsc")]
 position = Vector2(-1422, -1955)
 rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 
-[node name="gate3" parent="Gates" unique_id=412618240 instance=ExtResource("18_xpbsc")]
+[node name="gate3" parent="StandingsManager" unique_id=412618240 instance=ExtResource("18_xpbsc")]
 position = Vector2(-876.00006, -2515.0002)
 rotation = 0.7853982
 
-[node name="gate4" parent="Gates" unique_id=1319989834 instance=ExtResource("18_xpbsc")]
+[node name="gate4" parent="StandingsManager" unique_id=1319989834 instance=ExtResource("18_xpbsc")]
 position = Vector2(-321, -2698)
 rotation = 1.5707964
 
-[node name="gate5" parent="Gates" unique_id=753541750 instance=ExtResource("18_xpbsc")]
+[node name="gate5" parent="StandingsManager" unique_id=753541750 instance=ExtResource("18_xpbsc")]
 position = Vector2(578, -2698)
 rotation = 1.5707964
 
-[node name="gate6" parent="Gates" unique_id=1662614127 instance=ExtResource("18_xpbsc")]
+[node name="gate6" parent="StandingsManager" unique_id=1662614127 instance=ExtResource("18_xpbsc")]
 position = Vector2(1502, -2679)
 rotation = 1.5707964
 
-[node name="gate7" parent="Gates" unique_id=574794585 instance=ExtResource("18_xpbsc")]
+[node name="gate7" parent="StandingsManager" unique_id=574794585 instance=ExtResource("18_xpbsc")]
 position = Vector2(2342, -2689)
 rotation = 1.5707964
 
-[node name="gate8" parent="Gates" unique_id=1379327577 instance=ExtResource("18_xpbsc")]
+[node name="gate8" parent="StandingsManager" unique_id=1379327577 instance=ExtResource("18_xpbsc")]
 position = Vector2(2855, -2212)
 
-[node name="gate9" parent="Gates" unique_id=1000297848 instance=ExtResource("18_xpbsc")]
+[node name="gate9" parent="StandingsManager" unique_id=1000297848 instance=ExtResource("18_xpbsc")]
 position = Vector2(2862, -1653)
 
-[node name="gate10" parent="Gates" unique_id=1421883420 instance=ExtResource("18_xpbsc")]
+[node name="gate10" parent="StandingsManager" unique_id=1421883420 instance=ExtResource("18_xpbsc")]
 position = Vector2(2847, -1084)
 
-[node name="gate11" parent="Gates" unique_id=1542036462 instance=ExtResource("18_xpbsc")]
+[node name="gate11" parent="StandingsManager" unique_id=1542036462 instance=ExtResource("18_xpbsc")]
 position = Vector2(2683.0002, -662.00006)
 rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 
-[node name="gate12" parent="Gates" unique_id=1321121464 instance=ExtResource("18_xpbsc")]
+[node name="gate12" parent="StandingsManager" unique_id=1321121464 instance=ExtResource("18_xpbsc")]
 position = Vector2(2203, -185.99994)
 rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 
-[node name="gate13" parent="Gates" unique_id=1267948584 instance=ExtResource("18_xpbsc")]
+[node name="gate13" parent="StandingsManager" unique_id=1267948584 instance=ExtResource("18_xpbsc")]
 position = Vector2(1588, 415)
 rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 
-[node name="gate14" parent="Gates" unique_id=1571682317 instance=ExtResource("18_xpbsc")]
+[node name="gate14" parent="StandingsManager" unique_id=1571682317 instance=ExtResource("18_xpbsc")]
 position = Vector2(1182, 598)
 rotation = 1.5707964
 
-[node name="gate15" parent="Gates" unique_id=1740438139 instance=ExtResource("18_xpbsc")]
+[node name="gate15" parent="StandingsManager" unique_id=1740438139 instance=ExtResource("18_xpbsc")]
 position = Vector2(783.00006, 555.00006)
 rotation = -0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 
-[node name="gate16" parent="Gates" unique_id=1475227137 instance=ExtResource("18_xpbsc")]
+[node name="gate16" parent="StandingsManager" unique_id=1475227137 instance=ExtResource("18_xpbsc")]
 position = Vector2(760, 9)
 
-[node name="gate17" parent="Gates" unique_id=937789767 instance=ExtResource("18_xpbsc")]
+[node name="gate17" parent="StandingsManager" unique_id=937789767 instance=ExtResource("18_xpbsc")]
 position = Vector2(698, -543)
 rotation = -0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 
-[node name="gate18" parent="Gates" unique_id=1530816264 instance=ExtResource("18_xpbsc")]
+[node name="gate18" parent="StandingsManager" unique_id=1530816264 instance=ExtResource("18_xpbsc")]
 position = Vector2(197, -543)
 rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 
-[node name="gate19" parent="Gates" unique_id=1267219675 instance=ExtResource("18_xpbsc")]
+[node name="gate19" parent="StandingsManager" unique_id=1267219675 instance=ExtResource("18_xpbsc")]
 position = Vector2(136, 11)
 
-[node name="gate20" parent="Gates" unique_id=1409652174 instance=ExtResource("18_xpbsc")]
+[node name="gate20" parent="StandingsManager" unique_id=1409652174 instance=ExtResource("18_xpbsc")]
 position = Vector2(99.000015, 546.00006)
 rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 
-[node name="gate21" parent="Gates" unique_id=1871564519 instance=ExtResource("18_xpbsc")]
+[node name="gate21" parent="StandingsManager" unique_id=1871564519 instance=ExtResource("18_xpbsc")]
 position = Vector2(-472, 614)
 rotation = 1.5707964
 
-[node name="gate22" parent="Gates" unique_id=1352438450 instance=ExtResource("18_xpbsc")]
+[node name="gate22" parent="StandingsManager" unique_id=1352438450 instance=ExtResource("18_xpbsc")]
 position = Vector2(-1342, 608)
 rotation = 1.5707964
 
-[node name="gate23" parent="Gates" unique_id=167016295 instance=ExtResource("18_xpbsc")]
+[node name="gate23" parent="StandingsManager" unique_id=167016295 instance=ExtResource("18_xpbsc")]
 position = Vector2(-2186.0002, 492.00006)
 rotation = -0.7853982
 scale = Vector2(2.5, 0.99999994)
 
-[node name="gate24" parent="Gates" unique_id=73919672 instance=ExtResource("18_xpbsc")]
+[node name="gate24" parent="StandingsManager" unique_id=73919672 instance=ExtResource("18_xpbsc")]
 position = Vector2(-2991, 475)
 rotation = 1.5707964
 scale = Vector2(2, 1)
 
-[node name="gate25" parent="Gates" unique_id=1991621517 instance=ExtResource("18_xpbsc")]
+[node name="gate25" parent="StandingsManager" unique_id=1991621517 instance=ExtResource("18_xpbsc")]
 position = Vector2(-3857, 397.99988)
 rotation = -0.7853982
 scale = Vector2(1.9999999, 0.99999994)
 
-[node name="gate26" parent="Gates" unique_id=1047720531 instance=ExtResource("18_xpbsc")]
+[node name="gate26" parent="StandingsManager" unique_id=1047720531 instance=ExtResource("18_xpbsc")]
 position = Vector2(-4062, -298)
 
-[node name="gate27" parent="Gates" unique_id=762428371 instance=ExtResource("18_xpbsc")]
+[node name="gate27" parent="StandingsManager" unique_id=762428371 instance=ExtResource("18_xpbsc")]
 position = Vector2(-4057, -1138)
 
-[node name="gate28" parent="Gates" unique_id=471600559 instance=ExtResource("18_xpbsc")]
+[node name="gate28" parent="StandingsManager" unique_id=471600559 instance=ExtResource("18_xpbsc")]
 position = Vector2(-3914.0005, -1661.0001)
 rotation = 0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 
-[node name="gate29" parent="Gates" unique_id=1234291436 instance=ExtResource("18_xpbsc")]
+[node name="gate29" parent="StandingsManager" unique_id=1234291436 instance=ExtResource("18_xpbsc")]
 position = Vector2(-3074, -1793)
 rotation = 1.5707964
 

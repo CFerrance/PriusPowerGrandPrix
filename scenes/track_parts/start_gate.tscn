@@ -1,47 +1,40 @@
 [gd_scene format=3 uid="uid://ba6xmd0sulldd"]
 
 [ext_resource type="Script" uid="uid://cxm0uue8r0uxy" path="res://scripts/track_parts/start_gate.gd" id="1_0cul3"]
+[ext_resource type="PackedScene" uid="uid://bppw7qv8bmrgm" path="res://scenes/track_parts/gate.tscn" id="1_xfuv3"]
 [ext_resource type="Texture2D" uid="uid://c1bp1p6golimy" path="res://assets/tracks/misc/finish_line.png" id="2_6ke72"]
 [ext_resource type="Texture2D" uid="uid://b5ws4hlgjrila" path="res://assets/tracks/misc/start_spot.png" id="3_mjx46"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jh01r"]
-size = Vector2(35.3, 20)
-
-[node name="StartGate" type="Area2D" unique_id=661936391 node_paths=PackedStringArray("start_positions") groups=["gate"]]
-collision_layer = 4
+[node name="StartGate" unique_id=661936391 node_paths=PackedStringArray("start_positions") instance=ExtResource("1_xfuv3")]
 script = ExtResource("1_0cul3")
 start_positions = [NodePath("Starts/StartSpot"), NodePath("Starts/StartSpot2"), NodePath("Starts/StartSpot3"), NodePath("Starts/StartSpot4"), NodePath("Starts/StartSpot5"), NodePath("Starts/StartSpot6")]
 
-[node name="collider" type="CollisionShape2D" parent="." unique_id=593078535]
-scale = Vector2(12, 1)
-shape = SubResource("RectangleShape2D_jh01r")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=60011430]
+[node name="StartLine" type="Sprite2D" parent="." index="1" unique_id=2100368727]
 rotation = 1.5707964
 texture = ExtResource("2_6ke72")
 
-[node name="Starts" type="Node2D" parent="." unique_id=1320602812]
+[node name="Starts" type="Node2D" parent="." index="2" unique_id=1604182184]
 
-[node name="StartSpot" type="Sprite2D" parent="Starts" unique_id=1008776391]
+[node name="StartSpot" type="Sprite2D" parent="Starts" index="0" unique_id=845042457]
 position = Vector2(-65, 150)
 texture = ExtResource("3_mjx46")
 
-[node name="StartSpot2" type="Sprite2D" parent="Starts" unique_id=1708315185]
+[node name="StartSpot2" type="Sprite2D" parent="Starts" index="1" unique_id=540627903]
 position = Vector2(65, 150)
 texture = ExtResource("3_mjx46")
 
-[node name="StartSpot3" type="Sprite2D" parent="Starts" unique_id=1976140002]
+[node name="StartSpot3" type="Sprite2D" parent="Starts" index="2" unique_id=627105933]
 position = Vector2(-65, 320)
 texture = ExtResource("3_mjx46")
 
-[node name="StartSpot4" type="Sprite2D" parent="Starts" unique_id=821707836]
+[node name="StartSpot4" type="Sprite2D" parent="Starts" index="3" unique_id=1682039529]
 position = Vector2(65, 320)
 texture = ExtResource("3_mjx46")
 
-[node name="StartSpot5" type="Sprite2D" parent="Starts" unique_id=452775706]
+[node name="StartSpot5" type="Sprite2D" parent="Starts" index="4" unique_id=1614226684]
 position = Vector2(-65, 490)
 texture = ExtResource("3_mjx46")
 
-[node name="StartSpot6" type="Sprite2D" parent="Starts" unique_id=15711175]
+[node name="StartSpot6" type="Sprite2D" parent="Starts" index="5" unique_id=957815365]
 position = Vector2(65, 490)
 texture = ExtResource("3_mjx46")

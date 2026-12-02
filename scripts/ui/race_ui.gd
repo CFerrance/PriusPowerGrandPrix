@@ -4,18 +4,12 @@ class_name RaceUI extends Node
 @export var start_lights: StartLights
 @export var hud: RaceHud
 
-#dependencies
-var race_manager: RaceManager
 
-
-func bind_dependencies(r_manager: RaceManager) -> void:
-	race_manager = r_manager
-
-
-func setup(track_data: TrackData, race_type: RaceContext.RaceType, player: PlayerCarController, laps: int) -> void:
+func setup(race_manager: RaceManager, track_data: TrackData, race_type: RaceContext.RaceType,
+		standings_manager: StandingsManager, player: PlayerCarController, laps: int) -> void:
 	track_name_display.setup(track_data, race_type)
 	
-	hud.setup(race_manager, race_type, player, laps)
+	hud.setup(race_manager, race_type, standings_manager, player, laps)
 	hud.hide()
 
 

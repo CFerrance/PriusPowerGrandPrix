@@ -32,9 +32,10 @@ func setup(track: TrackData, race_type_: RaceContext.RaceType, laps: int, mirror
 	
 	track_manager = track.scene.instantiate()
 	add_child(track_manager)
-	track_manager.setup(laps, mirror)
+	track_manager.setup(self, laps, mirror)
 	
 	_load_cars()
+	track_manager.assign_starts(cars)
 	
 	#attach player cam
 	var player_camera_packed: PackedScene = load("res://scenes/misc/player_camera.tscn")
@@ -46,8 +47,7 @@ func setup(track: TrackData, race_type_: RaceContext.RaceType, laps: int, mirror
 	var race_ui_packed: PackedScene = load("res://scenes/ui/race_ui.tscn")
 	race_ui = race_ui_packed.instantiate()
 	add_child(race_ui)
-	race_ui.bind_dependencies(self)
-	race_ui.setup(track, race_type, player_car, laps)
+	race_ui.setup(self, track, race_type, track_manager.get_standings_manager(), player_car, laps)
 
 
 func _process(delta: float) -> void:
@@ -116,13 +116,6 @@ func _load_cars() -> void:
 		add_child(car)
 		car.configure_car(car_dict[id], palette_dict[id])
 		cars.append(car)
-	
-	#position cars
-	track_manager.assign_starts(cars)
-
-
-func handle_level() -> void:
-	race_completed.emit()
 
 
 func is_racing_enabled() -> bool:
