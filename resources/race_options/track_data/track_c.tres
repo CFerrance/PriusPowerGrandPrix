@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("2_ovcbp")
 scene = ExtResource("1_hr0ug")
-description = "A curvy track, track C needs a better description"
-name = "TrackC"
+description = "A high-speed track with technical corners, only the sexiest of prius drivers can truly master the Desert Derby."
+name = "Desert Derby"
 metadata/_custom_type_script = "uid://5q72e4ce2w7w"

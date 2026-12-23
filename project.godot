@@ -47,6 +47,15 @@ window/stretch/mode="canvas_items"
 
 enabled=PackedStringArray("res://addons/godot_input_icons/plugin.cfg", "res://addons/input_helper/plugin.cfg")
 
+[file_customization]
+
+folder_colors={
+"res://assets/": "red",
+"res://resources/": "yellow",
+"res://scenes/": "green",
+"res://scripts/": "blue"
+}
+
 [input]
 
 ui_accept={

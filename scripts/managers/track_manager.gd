@@ -7,6 +7,7 @@ class_name TrackManager extends Node
 
 @export_category("Other")
 @export var standings_manager: StandingsManager
+@export var pit_manager: PitManager
 @export var pan_handler: PanHandler
 
 

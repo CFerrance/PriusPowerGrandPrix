@@ -10,12 +10,12 @@
 [ext_resource type="Texture2D" uid="uid://cnlqe3rb1t2wg" path="res://assets/tracks/track_a/a_6_to_9.png" id="8_1unic"]
 [ext_resource type="Texture2D" uid="uid://dfytiv1380gli" path="res://assets/tracks/track_a/a_10_11.png" id="9_dfcqt"]
 [ext_resource type="Texture2D" uid="uid://bjdlh6v2of2r1" path="res://assets/tracks/track_a/a_12.png" id="10_0cim3"]
+[ext_resource type="Script" uid="uid://cs83a11eullbd" path="res://scripts/managers/pit_manager.gd" id="11_6dqi3"]
 [ext_resource type="Texture2D" uid="uid://bfua4axvy7cei" path="res://assets/tracks/misc/pit_straight_3x1.png" id="12_0ud1j"]
 [ext_resource type="Texture2D" uid="uid://ccldqlgsekvp7" path="res://assets/tracks/misc/pit_straight.png" id="13_th62r"]
 [ext_resource type="Texture2D" uid="uid://bhlperx10t2dn" path="res://assets/tracks/misc/pit_ninety.png" id="14_5a6cp"]
 [ext_resource type="Texture2D" uid="uid://bsobgwbaxe2uq" path="res://assets/tracks/misc/pit_marker.png" id="15_55aid"]
 [ext_resource type="Script" uid="uid://byu35ueqh3kv8" path="res://scripts/standings_manager.gd" id="16_nbdw3"]
-[ext_resource type="Script" uid="uid://c5i0hqod4mh1r" path="res://scripts/track_parts/pit_gate.gd" id="16_p1bbs"]
 [ext_resource type="PackedScene" uid="uid://ba6xmd0sulldd" path="res://scenes/track_parts/start_gate.tscn" id="17_r6xbq"]
 [ext_resource type="PackedScene" uid="uid://bppw7qv8bmrgm" path="res://scenes/track_parts/gate.tscn" id="18_xpbsc"]
 [ext_resource type="Script" uid="uid://cawu5dbomatbr" path="res://scripts/track_parts/track_processor.gd" id="19_1lvu2"]
@@ -27,19 +27,19 @@
 [ext_resource type="Texture2D" uid="uid://cys060l40gat7" path="res://assets/pit_stations/pawsche.png" id="24_liwqn"]
 [ext_resource type="Texture2D" uid="uid://cni2c64we84sy" path="res://assets/pit_stations/catillac.png" id="25_617op"]
 [ext_resource type="PackedScene" uid="uid://b563tpdvuqo01" path="res://scenes/barriers/sponsor_barrier.tscn" id="34_6krt1"]
-[ext_resource type="PackedScene" uid="uid://c3hvmxe34yc4h" path="res://scenes/barriers/rotatable_barrier_2.5x1.tscn" id="34_r5ev8"]
 [ext_resource type="Texture2D" uid="uid://b2hlhjdj07pik" path="res://assets/barriers/barrier_4x1_blue.png" id="35_c48yn"]
 [ext_resource type="Texture2D" uid="uid://c5ob1fq8uca5n" path="res://assets/barriers/barrier_2x1_yellow.png" id="36_4fayg"]
+[ext_resource type="PackedScene" uid="uid://bl1u05xoagvty" path="res://scenes/barriers/tire_barrier_2d5x1.tscn" id="37_nbdw3"]
 [ext_resource type="PackedScene" uid="uid://drapo31ev2cc" path="res://scenes/barriers/rotatable_barrier_6x1.tscn" id="38_xe2m8"]
 [ext_resource type="PackedScene" uid="uid://lc5b3a0dceii" path="res://scenes/barriers/rotatable_barrier_1x1.tscn" id="39_2ekmf"]
 [ext_resource type="PackedScene" uid="uid://2pa2tatw2mdj" path="res://scenes/barriers/tire_barrier_2x1.tscn" id="40_hrxkl"]
 [ext_resource type="PackedScene" uid="uid://bw8ctfxtjgtrl" path="res://scenes/decorations/grandstands/grandstands_2_bot.tscn" id="40_r5ev8"]
 [ext_resource type="PackedScene" uid="uid://b3uqlt0a7q0gh" path="res://scenes/decorations/grandstands/grandstands_2_top.tscn" id="41_egmp0"]
 [ext_resource type="PackedScene" uid="uid://bfjp2ai4540qi" path="res://scenes/decorations/grandstands/grandstands_3_bot.tscn" id="41_succr"]
-[ext_resource type="PackedScene" uid="uid://cmk80dxs3kst5" path="res://scenes/barriers/tire_barrier_1d5x1.tscn" id="41_xe2m8"]
 [ext_resource type="PackedScene" uid="uid://cjn1tjvpjjx46" path="res://scenes/decorations/grandstands/grandstands_3_top.tscn" id="42_egmp0"]
 [ext_resource type="Texture2D" uid="uid://bejc6s18gt53w" path="res://assets/barriers/tire_hairpin.png" id="42_succr"]
 [ext_resource type="Texture2D" uid="uid://cl5253b47mjyd" path="res://assets/barriers/barrier_2x1_blue.png" id="43_1unic"]
+[ext_resource type="PackedScene" uid="uid://dm14ke3oyloin" path="res://scenes/barriers/rotatable_barrier_3x1.tscn" id="43_6dqi3"]
 [ext_resource type="Texture2D" uid="uid://bmrta6pekr5hv" path="res://assets/barriers/tire_middle_double.png" id="43_egmp0"]
 [ext_resource type="PackedScene" uid="uid://baoilvil0we8f" path="res://scenes/barriers/rotatable_barrier_4x1.tscn" id="45_6k6m4"]
 
@@ -48,7 +48,7 @@ size = Vector2(148, 25.774475)
 
 [sub_resource type="Curve2D" id="Curve2D_wlwk1"]
 _data = {
-"points": PackedVector2Array(39.906437, -1.0906937, -39.906437, 1.0906937, -2299, 674, 152.44896, 0.10033417, -152.44896, -0.10033417, -2812, 677, 190.77945, -6.430768, -190.77945, 6.430768, -3158, 816)
+"points": PackedVector2Array(39.906437, -1.0906937, -39.906437, 1.0906937, -2001, 675, 152.44896, 0.10033417, -152.44896, -0.10033417, -2812, 677, 190.77945, -6.430768, -190.77945, 6.430768, -3158, 816)
 }
 point_count = 3
 
@@ -85,11 +85,12 @@ point_count = 38
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_succr"]
 size = Vector2(1400, 140)
 
-[node name="TrackA" type="Node2D" unique_id=101209382 node_paths=PackedStringArray("track_processor", "waypoints", "standings_manager", "pan_handler")]
+[node name="TrackA" type="Node2D" unique_id=101209382 node_paths=PackedStringArray("track_processor", "waypoints", "standings_manager", "pit_manager", "pan_handler")]
 script = ExtResource("1_r5ev8")
 track_processor = NodePath("TrackPath/TrackProcessor")
 waypoints = NodePath("TrackPath/Waypoints")
 standings_manager = NodePath("StandingsManager")
+pit_manager = NodePath("Tracks/Pits")
 pan_handler = NodePath("PanHandler")
 
 [node name="Tracks" type="Node2D" parent="." unique_id=514499246]
@@ -200,7 +201,10 @@ texture = ExtResource("5_2ekmf")
 position = Vector2(-3150, -1800)
 texture = ExtResource("2_succr")
 
-[node name="Pits" type="Node2D" parent="Tracks" unique_id=1013920707]
+[node name="Pits" type="Node2D" parent="Tracks" unique_id=1013920707 node_paths=PackedStringArray("pit_entrance", "pit_path")]
+script = ExtResource("11_6dqi3")
+pit_entrance = NodePath("PitEntrance")
+pit_path = NodePath("PitPath")
 
 [node name="PitStraight3x1" type="Sprite2D" parent="Tracks/Pits" unique_id=1098697013]
 position = Vector2(-2925, 675)
@@ -223,23 +227,20 @@ position = Vector2(-4050, 600)
 rotation = -3.1415925
 texture = ExtResource("14_5a6cp")
 
-[node name="EntranceMarker" type="Sprite2D" parent="Tracks/Pits" unique_id=769250813]
+[node name="PitEntrance" type="Area2D" parent="Tracks/Pits" unique_id=939008594]
 position = Vector2(-2000, 675)
-texture = ExtResource("15_55aid")
-
-[node name="PitEntrance" type="Area2D" parent="Tracks/Pits/EntranceMarker" unique_id=939008594]
 rotation = 1.5707964
 collision_layer = 4
-script = ExtResource("16_p1bbs")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Tracks/Pits/EntranceMarker/PitEntrance" unique_id=862261364]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tracks/Pits/PitEntrance" unique_id=862261364]
 shape = SubResource("RectangleShape2D_r74hk")
 
-[node name="DecelerationEnd" type="Node2D" parent="Tracks/Pits/EntranceMarker/PitEntrance" unique_id=711099340]
-position = Vector2(0, 300)
+[node name="EntranceMarker" type="Sprite2D" parent="Tracks/Pits/PitEntrance" unique_id=769250813]
+rotation = -1.5707964
+texture = ExtResource("15_55aid")
 
 [node name="ExitMarker" type="Sprite2D" parent="Tracks/Pits" unique_id=2071323700]
-position = Vector2(-4125, 400)
+position = Vector2(-4125, 275)
 rotation = 1.5707964
 texture = ExtResource("15_55aid")
 
@@ -450,14 +451,6 @@ texture = ExtResource("25_617op")
 
 [node name="Barriers" type="Node2D" parent="Decorations" unique_id=872285113]
 
-[node name="RotatableBarrier2_5x3" parent="Decorations/Barriers" unique_id=268916117 instance=ExtResource("34_r5ev8")]
-position = Vector2(320, 50)
-rotation = 1.5707964
-
-[node name="RotatableBarrier2_5x4" parent="Decorations/Barriers" unique_id=670101371 instance=ExtResource("34_r5ev8")]
-position = Vector2(580, 50)
-rotation = 1.5707964
-
 [node name="Sponsor_Barrier2" parent="Decorations/Barriers" unique_id=1604263304 instance=ExtResource("34_6krt1")]
 position = Vector2(1825, -2920)
 barrier_text = "Cooper Tires   Cooper Tires  Cooper Tires  Cooper Tires  Cooper Tires"
@@ -468,7 +461,7 @@ position = Vector2(-775, 420)
 barrier_text = "Katze Karting  Katze Karting  Katze Karting  Katze Karting  Katze Karting"
 
 [node name="Sponsor_Barrier4" parent="Decorations/Barriers" unique_id=727768711 instance=ExtResource("34_6krt1")]
-position = Vector2(1100, 750)
+position = Vector2(1100, 760)
 barrier_text = "Remus Racing  Remus Racing"
 barrier_art = ExtResource("36_4fayg")
 
@@ -507,16 +500,8 @@ rotation = 1.5707964
 position = Vector2(-1860, 765)
 
 [node name="TireBarrier2x1" parent="Decorations/Barriers" unique_id=400444298 instance=ExtResource("40_hrxkl")]
-position = Vector2(0, -75)
-rotation = 1.5707964
-
-[node name="TireBarrier2x2" parent="Decorations/Barriers" unique_id=984247393 instance=ExtResource("40_hrxkl")]
-position = Vector2(900, -75)
-rotation = -1.5707964
-
-[node name="Tire15x1Single" parent="Decorations/Barriers" unique_id=208595637 instance=ExtResource("41_xe2m8")]
 position = Vector2(450, -750)
-rotation = -3.1415925
+rotation = 3.1415927
 
 [node name="RotatableBarrier6x2" parent="Decorations/Barriers" unique_id=1707660958 instance=ExtResource("38_xe2m8")]
 position = Vector2(2300, 25)
@@ -528,9 +513,22 @@ position = Vector2(-1900, -1575)
 barrier_text = "Cooper Tires  Cooper Tires"
 barrier_art = ExtResource("43_1unic")
 
+[node name="Sponsor_Barrier5" parent="Decorations/Barriers" unique_id=1146806826 instance=ExtResource("34_6krt1")]
+position = Vector2(-325, -2920)
+barrier_text = "Cooper Tires  Cooper Tires"
+barrier_art = ExtResource("43_1unic")
+
 [node name="RotatableBarrier4x1" parent="Decorations/Barriers" unique_id=1005440307 instance=ExtResource("45_6k6m4")]
-position = Vector2(2670, -1650)
+position = Vector2(2625, -1650)
 rotation = 1.5707964
+
+[node name="TireBarrier2d5x1" parent="Decorations/Barriers" unique_id=1301449572 instance=ExtResource("37_nbdw3")]
+position = Vector2(0, -50)
+rotation = 1.5707964
+
+[node name="TireBarrier2d5x2" parent="Decorations/Barriers" unique_id=1807420698 instance=ExtResource("37_nbdw3")]
+position = Vector2(900, -50)
+rotation = -1.5707964
 
 [node name="Grandstands" type="Node2D" parent="Decorations" unique_id=1668328590]
 
@@ -566,22 +564,10 @@ polygon = PackedVector2Array(-1799, -1977, -1690, -1990, -1602, -2047, -1577, -2
 [node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="FrictionZones" unique_id=1769538543]
 polygon = PackedVector2Array(-2034, 745, -2030, 928, 1577, 926, 3135, -685, 3144, -1012, 2998, -1009, 2982, -852, 2898, -682, 1637, 582, 1481, 712, 1238, 749, 850, 747, 722, 708, 627, 597, 603, 477, 604, -360, 574, -361, 573, -424, 510, -425, 509, -455, 391, -454, 390, -426, 326, -424, 326, -361, 296, -360, 302, 434, 269, 604, 184, 707, 60, 746)
 
-[node name="CanopyLarge" type="Sprite2D" parent="." unique_id=987784169]
-position = Vector2(-4863, -1660)
+[node name="RotatableBarrier3x1" parent="." unique_id=1081443044 instance=ExtResource("43_6dqi3")]
+position = Vector2(-1300, -2400)
+rotation = -0.7853982
 
-[node name="CanopyLarge2" type="Sprite2D" parent="." unique_id=34400128]
-position = Vector2(-4870, -517)
-
-[node name="CanopyLarge3" type="Sprite2D" parent="." unique_id=246495099]
-position = Vector2(-4867, 619)
-
-[node name="CanopyHuge3" type="Sprite2D" parent="." unique_id=1376562414]
-position = Vector2(-2785, 1456)
-
-[node name="CanopyHuge4" type="Sprite2D" parent="." unique_id=1807331190]
-position = Vector2(-2, 1459)
-
-[node name="CanopyRm" type="Sprite2D" parent="." unique_id=446936354]
-position = Vector2(1176, -1535)
-
-[connection signal="body_entered" from="Tracks/Pits/EntranceMarker/PitEntrance" to="Tracks/Pits/EntranceMarker/PitEntrance" method="_on_body_entered"]
+[node name="RotatableBarrier4x1" parent="." unique_id=268916117 instance=ExtResource("45_6k6m4")]
+position = Vector2(3075, -1650)
+rotation = 1.5707964

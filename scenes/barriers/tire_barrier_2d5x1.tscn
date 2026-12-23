@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bl1u05xoagvty"]
+
+[ext_resource type="Texture2D" uid="uid://bci3jiri0samu" path="res://assets/barriers/tire_barrier_edge.png" id="1_q21sm"]
+[ext_resource type="Texture2D" uid="uid://cqlq0d7tjgq12" path="res://assets/barriers/tire_barrier_half.png" id="2_rrvqj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14ibs"]
+size = Vector2(730, 40)
+
+[node name="TireBarrier2d5x1" type="StaticBody2D" unique_id=1301449572]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1823145685]
+position = Vector2(-225, 55)
+texture = ExtResource("1_q21sm")
+flip_h = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=176596835]
+position = Vector2(0, 55)
+texture = ExtResource("2_rrvqj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=708178772]
+position = Vector2(225, 55)
+texture = ExtResource("1_q21sm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=677558565]
+position = Vector2(0, 30)
+shape = SubResource("RectangleShape2D_14ibs")
