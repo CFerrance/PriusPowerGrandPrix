@@ -8,16 +8,17 @@ enum RaceType {
 }
 
 #constants
-const BOT_COUNT: int = 1
+const BOT_COUNT: int = 5
 
 #vars
 var selected_race_type: RaceType
 var selected_race_option: RaceOption
 var player_team_name: String
+var player_palette: CarPalette
 var num_laps: int
 var mirror_mode: bool
 var car_dict: Dictionary[String, CarData]
-var palette_dict: Dictionary[String, CarPalette]
+var bot_teams: Array[Team]
 var start_order: Array[String]
 
 var race_queue: Array[TrackData]
@@ -30,31 +31,31 @@ func set_race_choices(race_type: RaceType, race_option: RaceOption, player_team:
 	selected_race_type = race_type
 	selected_race_option = race_option
 	player_team_name = player_team
+	player_palette = palette
 	num_laps = laps
 	mirror_mode = mirror
 	
-	_prepare_cars(car, palette)
+	_prepare_cars(car)
 	
 	race_queue = selected_race_option.get_race_queue()
 	_mount_next_race()
 
 
-func _prepare_cars(player_car: CarData, player_palette: CarPalette) -> void:
+func _prepare_cars(player_car: CarData) -> void:
 	start_order = []
 	car_dict = {}
 	
 	#add bot cars to dictionary
 	if selected_race_type != RaceType.PRACTICE:
-		_choose_bot_cars(player_palette)
+		_choose_bot_cars()
 		start_order = car_dict.keys()
 	
 	#add player car (+ last)
 	car_dict[player_team_name] = player_car
-	palette_dict[player_team_name] = player_palette
 	start_order.append(player_team_name)
 
 
-func _choose_bot_cars(player_palette: CarPalette) -> void:
+func _choose_bot_cars() -> void:
 	#pick random car for each team
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	
@@ -68,7 +69,7 @@ func _choose_bot_cars(player_palette: CarPalette) -> void:
 			continue
 		
 		car_dict[team.team_name] = available_cars[rng.randi_range(0, len(available_cars) - 1)]
-		palette_dict[team.team_name] = team.preferred_palette
+		bot_teams.append(team)
 
 
 func _mount_next_race() -> void:
@@ -121,8 +122,12 @@ func get_player_team() -> String:
 	return player_team_name
 
 
-func get_palette_dict() -> Dictionary[String, CarPalette]:
-	return palette_dict.duplicate()
+func get_player_palette() -> CarPalette:
+	return player_palette
+
+
+func get_bot_teams() -> Array[Team]:
+	return bot_teams
 
 
 func get_start_order() -> Array[String]:

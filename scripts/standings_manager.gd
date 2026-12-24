@@ -29,10 +29,10 @@ func setup(laps: int, mirror: bool) -> void:
 		gate.on_car_passed.connect(try_add_gate)
 
 
-func assign_starts(cars: Array[CarController]) -> void:
-	start_gate.assign_starts(cars)
+func assign_starts(cars: Dictionary[String, CarController], start_order: Array[String]) -> void:
+	start_gate.assign_starts(cars, start_order)
 	
-	for car: CarController in cars:
+	for car: CarController in cars.values():
 		var tracker: LapTracker = LapTracker.new()
 		tracker.bind_dependencies(race_manager, self)
 		car_trackers[car] = tracker

@@ -201,10 +201,11 @@ texture = ExtResource("5_2ekmf")
 position = Vector2(-3150, -1800)
 texture = ExtResource("2_succr")
 
-[node name="Pits" type="Node2D" parent="Tracks" unique_id=1013920707 node_paths=PackedStringArray("pit_entrance", "pit_path")]
+[node name="Pits" type="Node2D" parent="Tracks" unique_id=1013920707 node_paths=PackedStringArray("pit_entrance", "pit_path", "pit_stations")]
 script = ExtResource("11_6dqi3")
 pit_entrance = NodePath("PitEntrance")
 pit_path = NodePath("PitPath")
+pit_stations = [NodePath("PitStations/PitStation1"), NodePath("PitStations/PitStation2"), NodePath("PitStations/PitStation3"), NodePath("PitStations/PitStation4"), NodePath("PitStations/PitStation5"), NodePath("PitStations/PitStation6")]
 
 [node name="PitStraight3x1" type="Sprite2D" parent="Tracks/Pits" unique_id=1098697013]
 position = Vector2(-2925, 675)
@@ -249,6 +250,33 @@ curve = SubResource("Curve2D_wlwk1")
 
 [node name="PitExit" type="Path2D" parent="Tracks/Pits" unique_id=1588558163]
 curve = SubResource("Curve2D_00u7r")
+
+[node name="PitStations" type="Node2D" parent="Tracks/Pits" unique_id=365043686]
+position = Vector2(-3000, 675)
+
+[node name="PitStation1" type="Sprite2D" parent="Tracks/Pits/PitStations" unique_id=1047157125]
+position = Vector2(625, 150)
+texture = ExtResource("25_617op")
+
+[node name="PitStation2" type="Sprite2D" parent="Tracks/Pits/PitStations" unique_id=2065342152]
+position = Vector2(375, 150)
+texture = ExtResource("24_liwqn")
+
+[node name="PitStation3" type="Sprite2D" parent="Tracks/Pits/PitStations" unique_id=754058930]
+position = Vector2(125, 150)
+texture = ExtResource("23_qa35v")
+
+[node name="PitStation4" type="Sprite2D" parent="Tracks/Pits/PitStations" unique_id=1225520288]
+position = Vector2(-125, 150)
+texture = ExtResource("20_wqygf")
+
+[node name="PitStation5" type="Sprite2D" parent="Tracks/Pits/PitStations" unique_id=100571436]
+position = Vector2(-375, 150)
+texture = ExtResource("21_ulxqd")
+
+[node name="PitStation6" type="Sprite2D" parent="Tracks/Pits/PitStations" unique_id=1787587543]
+position = Vector2(-625, 147)
+texture = ExtResource("22_xj0kv")
 
 [node name="StandingsManager" type="Node2D" parent="." unique_id=1921205495 node_paths=PackedStringArray("start_gate", "gates")]
 script = ExtResource("16_nbdw3")
@@ -420,32 +448,6 @@ metadata/_custom_type_script = "uid://cawu5dbomatbr"
 [node name="Waypoints" type="Node" parent="TrackPath" unique_id=1995718291]
 
 [node name="Decorations" type="Node2D" parent="." unique_id=1891910263]
-
-[node name="PitStations" type="Node2D" parent="Decorations" unique_id=1028551619]
-
-[node name="Meowcedes" type="Sprite2D" parent="Decorations/PitStations" unique_id=1225520288]
-position = Vector2(-3125, 825)
-texture = ExtResource("20_wqygf")
-
-[node name="Meowdi" type="Sprite2D" parent="Decorations/PitStations" unique_id=100571436]
-position = Vector2(-3375, 825)
-texture = ExtResource("21_ulxqd")
-
-[node name="Jagrawr" type="Sprite2D" parent="Decorations/PitStations" unique_id=1787587543]
-position = Vector2(-3625, 822)
-texture = ExtResource("22_xj0kv")
-
-[node name="Meowclaren" type="Sprite2D" parent="Decorations/PitStations" unique_id=754058930]
-position = Vector2(-2875, 825)
-texture = ExtResource("23_qa35v")
-
-[node name="Pawsche" type="Sprite2D" parent="Decorations/PitStations" unique_id=2065342152]
-position = Vector2(-2625, 825)
-texture = ExtResource("24_liwqn")
-
-[node name="Catillac" type="Sprite2D" parent="Decorations/PitStations" unique_id=1047157125]
-position = Vector2(-2375, 825)
-texture = ExtResource("25_617op")
 
 [node name="Environment" type="Node2D" parent="Decorations" unique_id=651225336]
 

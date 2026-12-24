@@ -11,7 +11,8 @@ var race_type: RaceContext.RaceType
 var racing_enabled: bool
 var race_time_elapsed: float
 var player_camera: Camera2D
-var cars: Array[CarController] = []
+var team_to_car_dict: Dictionary[String, CarController] = {}
+var cars_to_team_dict: Dictionary[CarController, String] = {}
 var bots: Array[BotCarController] = []
 var player_car: PlayerCarController
 
@@ -32,10 +33,16 @@ func setup(track: TrackData, race_type_: RaceContext.RaceType, laps: int, mirror
 	
 	track_manager = track.scene.instantiate()
 	add_child(track_manager)
-	track_manager.setup(self, laps, mirror)
+	
+	var race_ui_packed: PackedScene = load("res://scenes/ui/race_ui.tscn")
+	race_ui = race_ui_packed.instantiate()
+	add_child(race_ui)
+	
+	track_manager.setup(self, race_ui, laps, mirror, race_context.get_player_team(),
+			race_context.get_player_palette() , race_context.get_bot_teams())
 	
 	_load_cars()
-	track_manager.assign_starts(cars)
+	track_manager.assign_starts(team_to_car_dict, race_context.get_start_order())
 	
 	#attach player cam
 	var player_camera_packed: PackedScene = load("res://scenes/misc/player_camera.tscn")
@@ -44,9 +51,6 @@ func setup(track: TrackData, race_type_: RaceContext.RaceType, laps: int, mirror
 	add_child(player_camera)
 	player_car.mount_camera(player_camera)
 	
-	var race_ui_packed: PackedScene = load("res://scenes/ui/race_ui.tscn")
-	race_ui = race_ui_packed.instantiate()
-	add_child(race_ui)
 	race_ui.setup(self, track, race_type, track_manager.get_standings_manager(), player_car, laps)
 
 
@@ -97,25 +101,34 @@ func handle_race() -> void:
 
 func _load_cars() -> void:
 	#instantiate + configure cars
-	cars = []
+	team_to_car_dict.clear()
+	cars_to_team_dict.clear()
 	bots.clear()
+	
 	var player_team: String = race_context.get_player_team()
 	var car_dict: Dictionary[String, CarData] = race_context.get_car_dict()
-	var palette_dict: Dictionary[String, CarPalette] = race_context.get_palette_dict()
 	
+	var player_car_packed: PackedScene = load("res://scenes/cars/player_car.tscn")
+	player_car = player_car_packed.instantiate()
+	add_child(player_car)
+	player_car.configure_car(car_dict[player_team], race_context.get_player_palette())
+	if team_to_car_dict.has(player_team):
+		push_error("TEAMS ARE NOT UNIQUE")
+	team_to_car_dict[player_team] = player_car
+	cars_to_team_dict[player_car] = player_team
+	
+	var bot_teams: Array[Team] = race_context.get_bot_teams()
 	var bot_car_packed: PackedScene = load("res://scenes/cars/bot_car.tscn")
-	for id: String in race_context.get_start_order():
+	for team: Team in bot_teams:
 		var car: CarController
-		if id == player_team:
-			var player_car_packed: PackedScene = load("res://scenes/cars/player_car.tscn")
-			car = player_car_packed.instantiate()
-			player_car = car
-		else:
-			car = bot_car_packed.instantiate()
-			bots.append(car)
+		car = bot_car_packed.instantiate()
+		bots.append(car)
 		add_child(car)
-		car.configure_car(car_dict[id], palette_dict[id])
-		cars.append(car)
+		car.configure_car(car_dict[team.team_name], team.preferred_palette)
+		if team_to_car_dict.has(team.team_name):
+			push_error("TEAMS ARE NOT UNIQUE")
+		team_to_car_dict[team.team_name] = car
+		cars_to_team_dict[car] = team.team_name
 
 
 func is_racing_enabled() -> bool:

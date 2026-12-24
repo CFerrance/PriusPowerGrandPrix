@@ -2,10 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://dq18l8f6bd8h1" path="res://assets/palettes/base_palette.png" id="1_4tu7o"]
 [ext_resource type="Script" uid="uid://bvdikpevrwctm" path="res://scripts/resource_scripts/palette_data.gd" id="2_u30ko"]
+[ext_resource type="Texture2D" uid="uid://cphi8emxdhq87" path="res://assets/pit_stations/purrcedes.png" id="2_xnfit"]
 
 [resource]
 resource_name = "Blue"
 script = ExtResource("2_u30ko")
 palette = ExtResource("1_4tu7o")
 base_color = Color(0.015686275, 0.6392157, 0.72156864, 1)
+pit_sprite = ExtResource("2_xnfit")
 metadata/_custom_type_script = "uid://bvdikpevrwctm"

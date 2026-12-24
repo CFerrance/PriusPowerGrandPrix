@@ -5,12 +5,15 @@
 [ext_resource type="PackedScene" uid="uid://b25qqt582aua" path="res://scenes/ui/race_hud.tscn" id="4_75s7m"]
 [ext_resource type="PackedScene" uid="uid://syng5x607b02" path="res://scenes/ui/start_lights.tscn" id="4_f2huv"]
 [ext_resource type="PackedScene" uid="uid://bb8rdrtxte2cb" path="res://scenes/ui/qte_display.tscn" id="5_kxtid"]
+[ext_resource type="Theme" uid="uid://bbg3p1op4fcix" path="res://assets/ui/themes/level_ui_theme.tres" id="6_x2gyh"]
 
-[node name="RaceUI" type="CanvasLayer" unique_id=996316333 node_paths=PackedStringArray("track_name_display", "start_lights", "hud")]
+[node name="RaceUI" type="CanvasLayer" unique_id=996316333 node_paths=PackedStringArray("track_name_display", "start_lights", "hud", "qte_display", "flyby_skip_prompt")]
 script = ExtResource("1_kxtid")
 track_name_display = NodePath("TrackNameDisplay")
 start_lights = NodePath("StartLights")
 hud = NodePath("RaceHud")
+qte_display = NodePath("QteDisplay")
+flyby_skip_prompt = NodePath("FlybySkipPrompt")
 
 [node name="TrackNameDisplay" parent="." unique_id=1867557037 instance=ExtResource("2_kxtid")]
 visible = false
@@ -22,3 +25,17 @@ visible = false
 visible = false
 
 [node name="QteDisplay" parent="." unique_id=628892030 instance=ExtResource("5_kxtid")]
+
+[node name="FlybySkipPrompt" type="Label" parent="." unique_id=497399331]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -157.0
+offset_top = -23.0
+offset_right = -5.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("6_x2gyh")
+text = "Press Any Button To Skip"

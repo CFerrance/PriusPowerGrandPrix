@@ -19,9 +19,15 @@ func _ready() -> void:
 	await track_processor.build_completed
 
 
-func setup(race_manager: RaceManager, laps: int, mirror: bool) -> void:
+func setup(race_manager: RaceManager, race_ui: RaceUI, laps: int, mirror: bool,
+		player_team: String, player_palette: CarPalette, bot_teams: Array[Team]) -> void:
+	pan_handler.bind_dependencies(race_ui)
+	
 	standings_manager.bind_dependencies(race_manager)
 	standings_manager.setup(laps, mirror)
+	
+	pit_manager.bind_dependencies(race_ui.qte_display)
+	pit_manager.setup(mirror, player_team, player_palette, bot_teams)
 
 
 func get_first_waypoint() -> Waypoint:
@@ -31,12 +37,13 @@ func get_first_waypoint() -> Waypoint:
 	return track_processor.get_first_waypoint()
 
 
-func assign_starts(cars: Array[CarController]) -> void:
-	standings_manager.assign_starts(cars)
+func assign_starts(cars: Dictionary[String, CarController], start_order: Array[String] ) -> void:
+	standings_manager.assign_starts(cars, start_order)
 
 
 func flyby() -> void:
-	await pan_handler.handle_flyby()
+	pan_handler.handle_flyby()
+	await pan_handler.flyby_finished
 
 
 func get_standings_manager() -> StandingsManager:
